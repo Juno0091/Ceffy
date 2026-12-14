@@ -24,6 +24,8 @@ namespace Ceffy
         public int Height { get; private set; }
         public Texture2D Texture { get; private set; }
         public bool IsCreated => browserId >= 0;
+    public int BrowserId => browserId;
+    public bool CaptureAudio { get; set; }
 
         public event Action<string> MessageReceived;
         public event Action<LogLevel, string, string, int> ConsoleMessage;
@@ -49,6 +51,7 @@ namespace Ceffy
                 yield break;
             }
             activeBrowsers[browserId] = this;
+                        NativeBridge.Ceffy_AudioSetCapture(browserId, CaptureAudio ? 1 : 0);
 
             // Ceffy_EnsureInitialized returns 0 until CEF's async CreateBrowser finishes
             // (e.g. it's still closing the previous browser after a scene reload).
