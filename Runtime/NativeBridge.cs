@@ -17,7 +17,16 @@ namespace Ceffy
 
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
         public static extern void Ceffy_Shutdown();
+/// the new audio catch
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
+        public static extern void Ceffy_AudioSetCapture(int browserId, int enabled);
 
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
+        public static extern int Ceffy_AudioGetFormat(int browserId, out int sampleRate, out int channels);
+
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
+        public static extern int Ceffy_AudioRead(int browserId, float[] dst, int maxFrames);
+        
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
         public static extern void Ceffy_CloseAllBrowsers();
 
