@@ -59,6 +59,11 @@ namespace Ceffy
                  "When off, the RectTransform is sized to Width x Height instead.")]
         public bool AutoResizeToRectTransform = true;
 
+                [Tooltip("Capture this page's audio into Unity instead of playing it through the system output. " +
+                 "Play it with a CeffyAudioSource. Dedicated instances only; takes effect when the component " +
+                 "is enabled.")]
+                 
+        public bool CaptureAudio;
         [Header("Input")]
         [Tooltip("Enable mouse move events (hover tracking)")]
         public bool InputMouseMove = true;
@@ -116,6 +121,11 @@ namespace Ceffy
             ? CeffyUv.GetUvRect(sharedSlot.Content, sharedHost.Browser.Width, sharedHost.Browser.Height)
             : CeffyUv.FullTexture;
 
+                /// <summary>
+        /// Native browser id used for audio capture, or -1 when there is no dedicated browser yet.
+        /// </summary>
+        public int AudioBrowserId => browser != null && browser.IsCreated ? browser.BrowserId : -1;
+        
         private void Reset()
         {
             EnsureCanvas();
@@ -169,7 +179,7 @@ namespace Ceffy
             }
             else
             {
-                browser = new CeffyBrowser(Width, Height);
+                browser = new CeffyBrowser(Width, Height) { CaptureAudio = CaptureAudio };
                 browser.MessageReceived += RaiseMessageFromCeffy;
                 browser.ConsoleMessage += RaiseConsoleMessage;
                 browser.DragStarted += RaiseDragStart;
